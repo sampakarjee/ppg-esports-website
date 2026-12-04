@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPG ESPORTS | Official Tournaments, Rankings & Gaming Hub (ppgesports.in)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Rajdhani & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        ppg: {
+                            bg: '#07070b',
+                            surface: '#0f1017',
+                            card: '#14151f',
+                            cardHover: '#1b1d2b',
+                            border: '#242636',
+                            red: '#ff1e42',
+                            redGlow: '#ff4766',
+                            crimson: '#b80d28',
+                            cyan: '#00e5ff',
+                            gold: '#ffb800'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07070b;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .font-gaming {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242636;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1e42;
+        }
+        .neon-red-shadow {
+            box-shadow: 0 0 20px rgba(255, 30, 66, 0.25);
+        }
+        .neon-gold-shadow {
+            box-shadow: 0 0 18px rgba(255, 184, 0, 0.2);
+        }
+        .live-pulse {
+            animation: pulse-red 1.8s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 30, 66, 0.75); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 30, 66, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 30, 66, 0); }
+        }
+        .nav-active {
+            color: #ff1e42;
+            border-bottom: 2px solid #ff1e42;
+            background: linear-gradient(to top, rgba(255, 30, 66, 0.14), transparent);
+        }
+        .adsense-slot {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.015),
+                rgba(255, 255, 255, 0.015) 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ppg-red selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Social & Official Domain Bar -->
+    <div class="bg-[#040407] border-b border-ppg-border text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+                <span class="bg-ppg-red text-white font-extrabold px-2 py-0.5 rounded text-[10px] tracking-wider uppercase flex items-center gap-1.5 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> YT LIVE
+                </span>
+                <p class="text-slate-300 truncate">
+                    <span class="text-white font-semibold">ppgesports.in:</span> PPG Winter Showdown Grand Finals Live Now on <span class="text-ppg-red font-bold underline cursor-pointer" onclick="switchTab('home')">PPG ESPORTS YouTube</span>
+                </p>
+            </div>
+            <!-- Official PPG ESPORTS Social Handles -->
+            <div class="flex items-center gap-3.5 text-slate-400">
+                <span class="hidden md:inline text-slate-500">Official Handles:</span>
+                <button onclick="switchTab('home')" class="hover:text-ppg-red transition flex items-center gap-1" title="YouTube Channel">
+                    <i class="fa-brands fa-youtube text-ppg-red"></i> <span class="hidden sm:inline">@PPGESPORTS</span>
+                </button>
+                <button onclick="copyText('@ppgesports.official', 'Instagram handle copied!')" class="hover:text-pink-500 transition flex items-center gap-1" title="Instagram">
+                    <i class="fa-brands fa-instagram text-pink-500"></i> <span class="hidden lg:inline">@ppgesports.official</span>
+                </button>
+                <button onclick="copyText('discord.gg/ppgesports', 'Discord invite link copied!')" class="hover:text-indigo-400 transition flex items-center gap-1" title="Discord">
+                    <i class="fa-brands fa-discord text-indigo-400"></i> <span class="hidden lg:inline">/ppgesports</span>
+                </button>
+                <button onclick="copyText('fb.com/PPGEsportsIN', 'Facebook handle copied!')" class="hover:text-blue-500 transition flex items-center gap-1" title="Facebook">
+                    <i class="fa-brands fa-facebook text-blue-500"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-ppg-bg/95 backdrop-blur-md border-b border-ppg-border">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchTab('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ppg-red to-ppg-crimson flex items-center justify-center shadow-lg neon-red-shadow">
+                        <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-gaming font-extrabold text-2xl tracking-wider leading-none text-white">
+                            PPG <span class="text-ppg-red">ESPORTS</span>
+                        </h1>
+                        <span class="text-[10px] tracking-widest uppercase text-slate-400 font-semibold block">ppgesports.in</span>
+                    </div>
+                </div>
+
+                <!-- 5-Item Main Navigation Bar (Desktop) -->
+                <nav class="hidden lg:flex items-center h-full space-x-1" id="desktop-nav">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn nav-active h-full px-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-house"></i> HOME
+                    </button>
+                    <button onclick="switchTab('tournament')" data-tab="tournament" class="nav-btn text-slate-300 hover:text-white h-full px-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-trophy"></i> TOURNAMENT
+                    </button>
+                    <button onclick="switchTab('rankings')" data-tab="rankings" class="nav-btn text-slate-300 hover:text-white h-full px-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-ranking-star"></i> RANKINGS
+                    </button>
+                    <button onclick="switchTab('community')" data-tab="community" class="nav-btn text-slate-300 hover:text-white h-full px-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider transition relative">
+                        <i class="fa-solid fa-users-rectangle"></i> COMMUNITY HUB
+                        <span id="nav-pending-badge" class="hidden bg-ppg-gold text-black text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">2</span>
+                    </button>
+                    <button onclick="switchTab('points')" data-tab="points" class="nav-btn text-slate-300 hover:text-white h-full px-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-coins text-ppg-gold"></i> PPG POINTS
+                    </button>
+                </nav>
+
+                <!-- Right Controls: User PPG Points Wallet Pill + Role Switcher -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- PPG Points Wallet Pill -->
+                    <button onclick="switchTab('points')" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ppg-gold/10 border border-ppg-gold/40 hover:bg-ppg-gold/20 transition" title="Open PPG Points & Redeem Store">
+                        <i class="fa-solid fa-coins text-ppg-gold text-sm"></i>
+                        <div class="text-left">
+                            <span class="text-[9px] uppercase tracking-wider text-ppg-gold/80 block leading-none font-bold">PPG Wallet</span>
+                            <span id="header-points-balance" class="font-gaming font-extrabold text-sm text-white leading-tight">650 PTS</span>
+                        </div>
+                    </button>
+
+                    <!-- Role Switcher (Player / Team / Guild / Admin) -->
+                    <div class="bg-ppg-card border border-ppg-border rounded-xl px-2.5 py-1.5 flex items-center gap-2">
+                        <img id="current-role-avatar" src="https://placehold.co/64x64/ff1e42/ffffff?text=PL" alt="Role Avatar" class="w-7 h-7 rounded-lg object-cover border border-ppg-red">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] uppercase tracking-wider text-slate-400 leading-none">Active Role</span>
+                            <select id="role-switcher" onchange="changeActiveRole(this.value)" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer pr-1">
+                                <option value="player" class="bg-ppg-card text-white">Player (PPG_Shadow)</option>
+                                <option value="team" class="bg-ppg-card text-white">Team (PPG X-Force)</option>
+                                <option value="guild" class="bg-ppg-card text-white">Guild (PPG Dynasty)</option>
+                                <option value="admin" class="bg-ppg-card text-ppg-gold">Admin (PPG Official)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-ppg-card border border-ppg-border text-slate-200 hover:text-ppg-red">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ppg-card border-b border-ppg-border px-4 py-3 space-y-1">
+            <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-ppg-red bg-ppg-red/10 flex items-center gap-2.5">
+                <i class="fa-solid fa-house w-5"></i> HOME
+            </button>
+            <button onclick="switchTab('tournament'); toggleMobileMenu()" data-tab="tournament" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:bg-white/5 flex items-center gap-2.5">
+                <i class="fa-solid fa-trophy w-5"></i> TOURNAMENT
+            </button>
+            <button onclick="switchTab('rankings'); toggleMobileMenu()" data-tab="rankings" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:bg-white/5 flex items-center gap-2.5">
+                <i class="fa-solid fa-ranking-star w-5"></i> RANKINGS
+            </button>
+            <button onclick="switchTab('community'); toggleMobileMenu()" data-tab="community" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:bg-white/5 flex items-center justify-between">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-users-rectangle w-5"></i> COMMUNITY HUB</span>
+                <span id="mobile-pending-badge" class="hidden bg-ppg-gold text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">2</span>
+            </button>
+            <button onclick="switchTab('points'); toggleMobileMenu()" data-tab="points" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-ppg-gold hover:bg-white/5 flex items-center gap-2.5">
+                <i class="fa-solid fa-coins w-5"></i> PPG POINTS & STORE
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+        <!-- ==================== 1. HOME SECTION ==================== -->
+        <section id="tab-home" class="tab-section space-y-8">
+            <!-- Hero Section: Live Stream + Featured Tournaments -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left 8 Cols: YouTube Live Stream Hub -->
+                <div class="lg:col-span-8 bg-ppg-card border border-ppg-border rounded-2xl overflow-hidden flex flex-col shadow-xl">
+                    <div class="p-4 border-b border-ppg-border flex flex-wrap items-center justify-between gap-2 bg-ppg-surface">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-ppg-red text-white text-[11px] font-extrabold uppercase tracking-wider live-pulse flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle text-[7px]"></i> YT LIVE
+                            </span>
+                            <h2 class="font-gaming text-xl sm:text-2xl font-extrabold text-white tracking-wide">
+                                PPG WINTER SHOWDOWN — GRAND FINALS
+                            </h2>
+                        </div>
+                        <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye text-ppg-red"></i> <span class="text-white font-bold">4,120</span> watching
+                        </span>
+                    </div>
+
+                    <!-- Simulated YouTube Broadcast Viewport -->
+                    <div class="relative aspect-video bg-[#040407] flex items-center justify-center overflow-hidden">
+                        <img src="https://placehold.co/1280x720/10111a/ff1e42?text=PPG+ESPORTS+LIVE+YOUTUBE+ARENA" alt="PPG Esports YouTube Live" class="w-full h-full object-cover opacity-50">
+                        
+                        <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-ppg-red animate-ping"></span>
+                            <span class="text-xs font-gaming font-bold tracking-wider text-white">MATCH 4/6 • BERMUDA • 12 SQUADS ALIVE</span>
+                        </div>
+
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-t from-black/85 via-transparent to-black/25">
+                            <button onclick="toggleStreamPlay()" id="stream-play-btn" class="w-16 h-16 rounded-full bg-ppg-red hover:bg-ppg-redGlow text-white flex items-center justify-center text-2xl shadow-2xl neon-red-shadow transition transform hover:scale-105 mb-3">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </button>
+                            <p id="stream-status-label" class="font-gaming font-extrabold text-lg sm:text-xl text-white uppercase tracking-wide">
+                                Watch Live Broadcast on PPG ESPORTS YouTube
+                            </p>
+                            <p class="text-xs text-slate-300 mt-1 max-w-md">
+                                Every Free, Paid, and Community tournament final is streamed live with real-time points updates.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Channel & Social Bar -->
+                    <div class="p-4 bg-ppg-surface flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <img src="https://placehold.co/80x80/ff1e42/ffffff?text=PPG" alt="PPG Channel" class="w-10 h-10 rounded-xl border-2 border-ppg-red">
+                            <div>
+                                <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                                    PPG ESPORTS <i class="fa-solid fa-circle-check text-ppg-cyan text-xs"></i>
+                                </div>
+                                <div class="text-xs text-slate-400">Official YouTube Channel • @PPGESPORTS</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="switchTab('tournament')" class="px-3.5 py-2 rounded-xl bg-ppg-card hover:bg-ppg-cardHover border border-ppg-border text-xs font-bold text-white transition">
+                                <i class="fa-solid fa-table-list text-ppg-red mr-1"></i> Live Points Table
+                            </button>
+                            <button id="yt-sub-btn" onclick="toggleYoutubeSub()" class="px-4 py-2 rounded-xl bg-ppg-red hover:bg-ppg-redGlow text-white text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-youtube"></i> Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 4 Cols: Featured Tournaments + Live Stream Chat -->
+                <div class="lg:col-span-4 flex flex-col gap-5">
+                    <!-- Quick Featured Tournaments Card -->
+                    <div class="bg-ppg-card border border-ppg-border rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-gaming text-xl font-extrabold text-white uppercase flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-ppg-red"></i> Featured Tournaments
+                            </h3>
+                            <button onclick="switchTab('tournament')" class="text-xs font-bold text-ppg-red hover:underline">View All</button>
+                        </div>
+
+                        <div id="home-featured-tournaments" class="space-y-2.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Compact Live Chat -->
+                    <div class="bg-ppg-card border border-ppg-border rounded-2xl flex flex-col flex-1 min-h-[250px]">
+                        <div class="p-3 border-b border-ppg-border flex items-center justify-between">
+                            <span class="font-gaming font-bold text-sm text-white uppercase">
+                                <i class="fa-solid fa-comments text-ppg-red mr-1"></i> Stream Live Chat
+                            </span>
+                            <span class="text-[10px] text-emerald-400 font-bold">● ACTIVE</span>
+                        </div>
+                        <div id="live-chat-box" class="flex-1 p-3 space-y-2 overflow-y-auto max-h-44 text-xs">
+                            <!-- Populated via JS -->
+                        </div>
+                        <form onsubmit="postLiveChat(event)" class="p-2.5 border-t border-ppg-border flex gap-2">
+                            <input type="text" id="live-chat-input" placeholder="Say GG in live chat..." class="flex-1 bg-ppg-bg border border-ppg-border rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-ppg-red">
+                            <button type="submit" class="px-3 py-1.5 rounded-xl bg-ppg-red hover:bg-ppg-redGlow text-white text-xs font-bold">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google AdSense Ready Banner Slot (Policy Safe Separation) -->
+            <div class="adsense-slot border border-dashed border-ppg-border rounded-2xl p-3 text-center">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 block mb-1">Advertisement • Sponsored Partner</span>
+                <div class="bg-ppg-surface/80 rounded-xl py-4 px-4 flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto border border-ppg-border/60">
+                    <div class="flex items-center gap-3 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-ppg-red/15 text-ppg-red flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-white">Google AdSense Responsive Display Slot (728x90 / Auto)</div>
+                            <div class="text-[11px] text-slate-400">Cleanly separated from navigation & tournament buttons to ensure zero accidental clicks.</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-ppg-card border border-ppg-border text-[11px] font-semibold text-slate-300 shrink-0">AdSense Ready</span>
+                </div>
+            </div>
+
+            <!-- Home Preview: Top Rankings & Latest Community Highlights -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 bg-ppg-card border border-ppg-border rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-gaming text-2xl font-extrabold text-white uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-crown text-ppg-gold"></i> Top Ranked Squads
+                        </h3>
+                        <button onclick="switchTab('rankings')" class="text-xs font-bold text-ppg-red hover:underline">Full Rankings →</button>
+                    </div>
+                    <div id="home-top-rankings" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-ppg-card border border-ppg-border rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-gaming text-2xl font-extrabold text-white uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-ppg-red"></i> Latest News & Pro Guides
+                        </h3>
+                        <button onclick="switchTab('community')" class="text-xs font-bold text-ppg-red hover:underline">Community Hub →</button>
+                    </div>
+                    <div id="home-latest-articles" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TOURNAMENT SECTION ==================== -->
+        <section id="tab-tournament" class="tab-section hidden space-y-6">
+            <div class="bg-ppg-card border border-ppg-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-ppg-red">Skill-Based Competitive Arena</span>
+                    <h2 class="font-gaming text-3xl font-extrabold text-white uppercase">PPG Tournaments & Live Points Table</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Earn <strong class="text-ppg-gold">+40 PPG Points</strong> on every tournament participation and <strong class="text-ppg-gold">+150 PPG Points</strong> on winning!</p>
+                </div>
+
+                <!-- Tournament Type Filter -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterTournaments('all')" data-filter="all" class="tourney-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-ppg-red text-white transition">All</button>
+                    <button onclick="filterTournaments('Free')" data-filter="Free" class="tourney-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border hover:border-ppg-red transition">Free Scrims</button>
+                    <button onclick="filterTournaments('Paid')" data-filter="Paid" class="tourney-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border hover:border-ppg-red transition">Paid Cups</button>
+                    <button onclick="filterTournaments('Community')" data-filter="Community" class="tourney-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border hover:border-ppg-red transition">Community</button>
+                </div>
+            </div>
+
+            <!-- Tournament Cards Grid -->
+            <div id="tournaments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Dynamic Tournament Points Table Section -->
+            <div class="bg-ppg-card border border-ppg-border rounded-2xl overflow-hidden">
+                <div class="p-5 border-b border-ppg-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-ppg-surface">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-ppg-red">Official Match Scoring</span>
+                        <h3 id="active-points-table-title" class="font-gaming text-2xl font-extrabold text-white uppercase">PPG Winter Showdown S4 — Live Points Table</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] bg-ppg-bg border border-ppg-border px-3 py-2 rounded-xl text-slate-300">
+                        <span><strong class="text-ppg-gold">#1 Booyah:</strong> 12 Pts</span>
+                        <span>•</span>
+                        <span><strong class="text-white">#2:</strong> 9 Pts</span>
+                        <span>•</span>
+                        <span><strong class="text-white">#3:</strong> 8 Pts</span>
+                        <span>•</span>
+                        <span><strong class="text-ppg-red">Per Finish:</strong> +1 Pt</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-ppg-border text-[11px] uppercase text-slate-400 bg-ppg-bg/60">
+                                <th class="py-3 px-4">Rank</th>
+                                <th class="py-3 px-4">Squad / Team Name</th>
+                                <th class="py-3 px-4 text-center">Matches</th>
+                                <th class="py-3 px-4 text-center">Finish Pts</th>
+                                <th class="py-3 px-4 text-center">Place Pts</th>
+                                <th class="py-3 px-4 text-right text-ppg-red">Total Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tournament-points-tbody" class="text-xs sm:text-sm divide-y divide-ppg-border/60">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RANKINGS SECTION (PLAYERS, TEAMS, GUILDS) ==================== -->
+        <section id="tab-rankings" class="tab-section hidden space-y-6">
+            <div class="bg-ppg-card border border-ppg-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-ppg-red">Official Leaderboards & Profiles</span>
+                    <h2 class="font-gaming text-3xl font-extrabold text-white uppercase">PPG Global Rankings & Profiles</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Ranked profiles for Players, Teams, and Guilds featuring custom <strong class="text-white">"Photo me Photo"</strong> cover & avatar frames.</p>
+                </div>
+
+                <!-- Category Switcher -->
+                <div class="inline-flex p-1 rounded-xl bg-ppg-bg border border-ppg-border self-start md:self-auto">
+                    <button onclick="switchRankingCategory('players')" id="rank-btn-players" class="rank-cat-btn px-4 py-2 rounded-lg text-xs font-extrabold bg-ppg-red text-white transition">
+                        <i class="fa-solid fa-user-astronaut mr-1"></i> Top Players
+                    </button>
+                    <button onclick="switchRankingCategory('teams')" id="rank-btn-teams" class="rank-cat-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                        <i class="fa-solid fa-people-group mr-1"></i> Pro Teams
+                    </button>
+                    <button onclick="switchRankingCategory('guilds')" id="rank-btn-guilds" class="rank-cat-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Elite Guilds
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ranked Profile Cards Grid -->
+            <div id="rankings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 4. COMMUNITY HUB SECTION ==================== -->
+        <section id="tab-community" class="tab-section hidden space-y-6">
+            <!-- Community Hub Sub-Navigation Bar -->
+            <div class="bg-ppg-card border border-ppg-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-gaming text-3xl font-extrabold text-white uppercase">PPG Community Hub</h2>
+                    <p class="text-xs text-slate-400">Gameplay Clips, Recruitment, LFT/LFG, Gaming News & Skill Guides — Moderated by PPG Admin.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchCommunitySubTab('feed')" id="comm-sub-feed" class="comm-sub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-ppg-red text-white transition">
+                        <i class="fa-solid fa-fire mr-1"></i> Social & Recruitment Feed
+                    </button>
+                    <button onclick="switchCommunitySubTab('editorial')" id="comm-sub-editorial" class="comm-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border hover:border-ppg-red transition">
+                        <i class="fa-solid fa-newspaper mr-1"></i> News & Pro Tips
+                    </button>
+                    <button onclick="switchCommunitySubTab('admin')" id="comm-sub-admin" class="comm-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-ppg-gold border border-ppg-gold/40 hover:bg-ppg-gold/10 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved"></i> Admin Approval
+                        <span id="comm-admin-count" class="bg-ppg-red text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW A: SOCIAL FEED & CREATE POST -->
+            <div id="comm-view-feed" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left 5 Cols: Create Post (Player / Team / Guild) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-ppg-card border border-ppg-border rounded-2xl p-5 space-y-4 sticky top-20">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-gaming text-2xl font-extrabold text-white uppercase">Create Community Post</h3>
+                            <span id="creator-role-pill" class="px-2.5 py-1 rounded-lg bg-ppg-red/15 border border-ppg-red/30 text-ppg-red text-[11px] font-bold">
+                                Role: Player
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Players, Teams & Guilds can upload <strong class="text-white">Gameplay Screenshots, Short Videos, Recruitment Posters, or LFT/LFG requests</strong>. All posts require <strong class="text-ppg-gold">Admin Approval</strong> before going live.
+                        </p>
+
+                        <form onsubmit="handleCreateCommunityPost(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Post Category</label>
+                                <select id="new-post-category" class="w-full bg-ppg-bg border border-ppg-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-ppg-red">
+                                    <option value="Gameplay Screenshot">Gameplay Screenshot / Booyah Flex</option>
+                                    <option value="Short Video">Short Video / Clutch Highlight</option>
+                                    <option value="Team Recruitment">Team Recruitment (Looking for Players)</option>
+                                    <option value="Guild Recruitment">Guild Recruitment (Clan Trials)</option>
+                                    <option value="Player Joining (LFT/LFG)">Player Joining Request (LFT / LFG)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Highlight Tag / Role Needed</label>
+                                <input type="text" id="new-post-tag" required placeholder="e.g., Primary Rusher, 1v4 Clutch Clip, Guild Lvl 7" class="w-full bg-ppg-bg border border-ppg-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-ppg-red">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Caption & Details</label>
+                                <textarea id="new-post-caption" rows="3" required placeholder="Write your caption, UID, K/D stats, or recruitment requirements..." class="w-full bg-ppg-bg border border-ppg-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-ppg-red"></textarea>
+                            </div>
+
+                            <!-- Media Upload / Preset -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Upload Screenshot / Poster / Short Clip</label>
+                                <div class="border-2 border-dashed border-ppg-border hover:border-ppg-red rounded-xl p-3 text-center bg-ppg-bg/60 transition">
+                                    <input type="file" id="new-post-file" accept="image/*,video/*" onchange="previewNewPostMedia(event)" class="hidden">
+                                    <label for="new-post-file" class="cursor-pointer flex flex-col items-center py-1.5">
+                                        <i class="fa-solid fa-photo-film text-xl text-ppg-red mb-1"></i>
+                                        <span class="text-xs font-bold text-white">Select Photo or Short Video</span>
+                                        <span class="text-[10px] text-slate-400">Or test quickly with presets below</span>
+                                    </label>
+                                    <div class="flex flex-wrap justify-center gap-1.5 mt-2 pt-2 border-t border-ppg-border/60">
+                                        <button type="button" onclick="setPostMediaPreset('https://placehold.co/800x450/191118/ff1e42?text=BOOYAH+18+KILLS+SCREENSHOT', false)" class="text-[10px] px-2 py-1 rounded bg-ppg-card hover:bg-ppg-red/20 text-slate-300 border border-ppg-border">
+                                            Screenshot Preset
+                                        </button>
+                                        <button type="button" onclick="setPostMediaPreset('https://placehold.co/800x450/111924/00e5ff?text=SHORT+VIDEO+CLUTCH+0:28', true)" class="text-[10px] px-2 py-1 rounded bg-ppg-card hover:bg-ppg-cyan/20 text-slate-300 border border-ppg-border">
+                                            Short Video Preset
+                                        </button>
+                                        <button type="button" onclick="setPostMediaPreset('https://placehold.co/800x450/1f1810/ffb800?text=RECRUITMENT+POSTER+OPEN', false)" class="text-[10px] px-2 py-1 rounded bg-ppg-card hover:bg-ppg-gold/20 text-slate-300 border border-ppg-border">
+                                            Recruitment Preset
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="new-post-preview-wrap" class="hidden mt-3 relative rounded-xl overflow-hidden border border-ppg-border">
+                                    <img id="new-post-preview-img" src="" alt="Preview" class="w-full h-40 object-cover">
+                                    <span id="new-post-video-badge" class="hidden absolute bottom-2 left-2 px-2 py-0.5 rounded bg-ppg-red text-white text-[10px] font-bold">
+                                        <i class="fa-solid fa-video mr-1"></i> SHORT VIDEO CLIP
+                                    </span>
+                                    <button type="button" onclick="clearNewPostMedia()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/80 text-white text-xs flex items-center justify-center hover:bg-ppg-red">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-ppg-red to-ppg-crimson text-white font-extrabold text-xs uppercase tracking-wider shadow-lg neon-red-shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Post for Admin Approval
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Approved Live Community Feed -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-ppg-card border border-ppg-border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-300">
+                            Share any post to earn <strong class="text-ppg-gold">+15 PPG Points</strong> (<span id="daily-share-counter">0/3</span> today)
+                        </span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="filterCommunityPosts('all')" class="feed-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-ppg-red text-white">All</button>
+                            <button onclick="filterCommunityPosts('Recruitment')" class="feed-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Recruitment</button>
+                            <button onclick="filterCommunityPosts('Media')" class="feed-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Clips & Screens</button>
+                            <button onclick="filterCommunityPosts('Player Joining (LFT/LFG)')" class="feed-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-ppg-bg text-slate-300 border border-ppg-border">LFT / Joining</button>
+                        </div>
+                    </div>
+
+                    <div id="community-feed-container" class="space-y-5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: GAMING NEWS & PRO SKILL TIPS & TRICKS (AdSense Friendly Editorial Content) -->
+            <div id="comm-view-editorial" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="editorial-articles-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- SUB-VIEW C: ADMIN APPROVAL PANEL -->
+            <div id="comm-view-admin" class="hidden space-y-5">
+                <div class="bg-gradient-to-r from-[#1a140c] to-ppg-card border border-ppg-gold/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-ppg-gold">AdSense Content Safety Moderation</span>
+                        <h3 class="font-gaming text-2xl font-extrabold text-white uppercase">Pending Posts Approval Queue</h3>
+                        <p class="text-xs text-slate-300">Verify screenshots, short videos, and recruitment posters before they appear publicly on ppgesports.in.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-ppg-bg border border-ppg-border text-center">
+                            <span id="admin-queue-pending" class="font-gaming text-2xl font-extrabold text-ppg-gold block leading-none">2</span>
+                            <span class="text-[10px] text-slate-400 uppercase">Pending</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-ppg-bg border border-ppg-border text-center">
+                            <span id="admin-queue-approved" class="font-gaming text-2xl font-extrabold text-emerald-400 block leading-none">4</span>
+                            <span class="text-[10px] text-slate-400 uppercase">Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-approval-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. PPG POINTS & REDEEM STORE SECTION ==================== -->
+        <section id="tab-points" class="tab-section hidden space-y-6">
+            <!-- Top Wallet, Daily Login & Referral Hub -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Wallet Balance Card -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-[#1c1016] via-ppg-card to-ppg-surface border border-ppg-gold/40 rounded-2xl p-6 flex flex-col justify-between space-y-5 neon-gold-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-ppg-gold">PPG Loyalty Rewards</span>
+                            <h2 class="font-gaming text-3xl font-extrabold text-white uppercase mt-0.5">Your PPG Wallet</h2>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-ppg-gold/15 border border-ppg-gold/40 text-ppg-gold flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="wallet-points-display" class="font-gaming text-5xl font-extrabold text-white tracking-tight">650 <span class="text-xl text-ppg-gold">PTS</span></div>
+                        <p class="text-xs text-slate-400 mt-1">Redeem your points below for Diamonds/UC, Paid Tournament Entry Discounts, and Profile Frames.</p>
+                    </div>
+
+                    <!-- Daily Login Check-in Button -->
+                    <div class="pt-2 border-t border-ppg-border/70 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-white block">Daily Login Streak: Day 4</span>
+                            <span class="text-[11px] text-slate-400">Claim +25 PPG Points every 24 hours</span>
+                        </div>
+                        <button id="daily-checkin-btn" onclick="claimDailyLogin()" class="px-4 py-2.5 rounded-xl bg-ppg-gold hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+                            <i class="fa-solid fa-calendar-check mr-1"></i> Claim +25 PTS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5 Ways to Earn & Referral Box -->
+                <div class="lg:col-span-7 bg-ppg-card border border-ppg-border rounded-2xl p-6 space-y-4">
+                    <h3 class="font-gaming text-2xl font-extrabold text-white uppercase">How to Earn PPG Points</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                            <span class="text-ppg-gold font-extrabold block">+25 PTS</span>
+                            <span class="text-slate-300 font-semibold">Daily Login</span>
+                        </div>
+                        <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                            <span class="text-ppg-gold font-extrabold block">+100 PTS</span>
+                            <span class="text-slate-300 font-semibold">Friend Referral</span>
+                        </div>
+                        <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                            <span class="text-ppg-gold font-extrabold block">+15 PTS</span>
+                            <span class="text-slate-300 font-semibold">Post Share (3/day)</span>
+                        </div>
+                        <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                            <span class="text-ppg-gold font-extrabold block">+40 PTS</span>
+                            <span class="text-slate-300 font-semibold">Tourney Participate</span>
+                        </div>
+                        <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl sm:col-span-2">
+                            <span class="text-ppg-red font-extrabold block">+150 PTS</span>
+                            <span class="text-slate-300 font-semibold">Tournament Win / Booyah Champion</span>
+                        </div>
+                    </div>
+
+                    <!-- Referral Code Box -->
+                    <div class="bg-ppg-surface border border-ppg-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">Your Invite Code (ppgesports.in)</span>
+                            <span class="font-gaming text-xl font-extrabold text-ppg-cyan tracking-wider">PPG-SHADOW-2026</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyText('https://ppgesports.in/?ref=PPG-SHADOW-2026', 'Referral link copied!')" class="px-3.5 py-2 rounded-xl bg-ppg-card hover:bg-ppg-cardHover border border-ppg-border text-xs font-bold text-white transition">
+                                <i class="fa-solid fa-copy mr-1"></i> Copy Link
+                            </button>
+                            <button onclick="simulateReferralBonus()" class="px-3.5 py-2 rounded-xl bg-ppg-red hover:bg-ppg-redGlow text-xs font-extrabold text-white transition">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Test Invite (+100)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PPG POINTS REDEEM STORE -->
+            <div class="space-y-4">
+                <div class="bg-ppg-card border border-ppg-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-ppg-gold">Official Rewards Catalog</span>
+                        <h3 class="font-gaming text-3xl font-extrabold text-white uppercase">PPG Points Redeem Store</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterStore('all')" class="store-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ppg-red text-white">All Rewards</button>
+                        <button onclick="filterStore('Tournament Discount')" class="store-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Entry Discounts</button>
+                        <button onclick="filterStore('Profile Customization')" class="store-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Badges & Frames</button>
+                        <button onclick="filterStore('In-Game Currency')" class="store-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Diamonds / UC</button>
+                        <button onclick="filterStore('Partner Gear')" class="store-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ppg-bg text-slate-300 border border-ppg-border">Partner Coupons</button>
+                    </div>
+                </div>
+
+                <!-- Redeem Items Grid -->
+                <div id="redeem-store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Points Activity History & Redeemed Inventory -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-ppg-card border border-ppg-border rounded-2xl p-5 space-y-3">
+                    <h4 class="font-gaming text-xl font-extrabold text-white uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-ppg-red"></i> PPG Points Transaction Log
+                    </h4>
+                    <div id="points-history-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-ppg-card border border-ppg-border rounded-2xl p-5 space-y-3">
+                    <h4 class="font-gaming text-xl font-extrabold text-white uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-ppg-gold"></i> My Redeemed Rewards
+                    </h4>
+                    <div id="redeemed-inventory-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AdSense-Compliant Footer with Mandatory Legal Pages -->
+    <footer class="bg-[#040407] border-t border-ppg-border mt-12 py-10 px-4">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-md">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-ppg-red flex items-center justify-center text-white">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+                        <span class="font-gaming font-extrabold text-xl text-white tracking-wider">PPG ESPORTS</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-ppg-card border border-ppg-border text-slate-400">ppgesports.in</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        India's community-driven skill-based esports platform for Free & Paid tournaments, verified Player/Team/Guild rankings, live YouTube broadcasts, and pro gaming guides.
+                    </p>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('home')" class="w-9 h-9 rounded-xl bg-ppg-card border border-ppg-border hover:border-ppg-red text-ppg-red flex items-center justify-center transition" title="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </button>
+                    <button onclick="copyText('@ppgesports.official', 'Instagram handle copied!')" class="w-9 h-9 rounded-xl bg-ppg-card border border-ppg-border hover:border-pink-500 text-pink-500 flex items-center justify-center transition" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </button>
+                    <button onclick="copyText('discord.gg/ppgesports', 'Discord link copied!')" class="w-9 h-9 rounded-xl bg-ppg-card border border-ppg-border hover:border-indigo-400 text-indigo-400 flex items-center justify-center transition" title="Discord">
+                        <i class="fa-brands fa-discord"></i>
+                    </button>
+                    <button onclick="copyText('fb.com/PPGEsportsIN', 'Facebook page copied!')" class="w-9 h-9 rounded-xl bg-ppg-card border border-ppg-border hover:border-blue-500 text-blue-500 flex items-center justify-center transition" title="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mandatory AdSense Policy Pages Links -->
+            <div class="pt-5 border-t border-ppg-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex flex-wrap justify-center gap-4 font-semibold">
+                    <button onclick="openLegalModal('about')" class="hover:text-white transition">About Us</button>
+                    <button onclick="openLegalModal('contact')" class="hover:text-white transition">Contact Us</button>
+                    <button onclick="openLegalModal('privacy')" class="hover:text-white transition">Privacy Policy</button>
+                    <button onclick="openLegalModal('terms')" class="hover:text-white transition">Terms & Conditions</button>
+                    <button onclick="openLegalModal('disclaimer')" class="hover:text-white transition">Disclaimer</button>
+                </div>
+                <p class="text-slate-500">© 2026 PPG ESPORTS (ppgesports.in). Skill-Based Gaming Community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Photo me Photo Profile Editor Modal -->
+    <div id="profile-editor-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-ppg-card border border-ppg-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="p-4 sm:p-5 border-b border-ppg-border flex items-center justify-between bg-ppg-surface">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-ppg-red">Photo Me Photo Customizer</span>
+                    <h3 id="prof-modal-title" class="font-gaming text-2xl font-extrabold text-white">Edit Profile Media</h3>
+                </div>
+                <button onclick="closeModal('profile-editor-modal')" class="w-8 h-8 rounded-lg bg-ppg-bg text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveProfileMedia(event)" class="p-5 space-y-4">
+                <input type="hidden" id="edit-prof-cat">
+                <input type="hidden" id="edit-prof-id">
+
+                <!-- Combined Cover + Avatar Preview -->
+                <div class="relative h-36 rounded-xl overflow-hidden border border-ppg-border bg-ppg-bg">
+                    <img id="preview-cover-img" src="" alt="Cover" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-4 flex items-end gap-3">
+                        <img id="preview-avatar-img" src="" alt="Avatar" class="w-16 h-16 rounded-xl object-cover border-2 border-ppg-red shadow-lg bg-ppg-card">
+                        <div class="pb-1">
+                            <span id="preview-prof-name" class="font-gaming font-extrabold text-lg text-white block leading-none">Name</span>
+                            <span class="text-[10px] text-ppg-cyan font-bold">PPG Verified Rank Profile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                        <label class="block text-xs font-bold text-white mb-1">1. Profile Avatar (Inner Photo)</label>
+                        <input type="file" accept="image/*" onchange="handleDualImageUpload(event, 'avatar')" class="text-[11px] text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-ppg-red file:text-white cursor-pointer w-full">
+                    </div>
+                    <div class="bg-ppg-bg border border-ppg-border p-3 rounded-xl">
+                        <label class="block text-xs font-bold text-white mb-1">2. Cover Banner (Outer Photo)</label>
+                        <input type="file" accept="image/*" onchange="handleDualImageUpload(event, 'cover')" class="text-[11px] text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-ppg-gold file:text-black cursor-pointer w-full">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Profile Tagline / Bio</label>
+                    <input type="text" id="edit-prof-bio" required class="w-full bg-ppg-bg border border-ppg-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-ppg-red">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-ppg-red to-ppg-crimson text-white font-extrabold text-xs uppercase tracking-wider">
+                    Save Photo me Photo Profile
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Editorial Article Reader Modal (With In-Article AdSense Slot) -->
+    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-ppg-card border border-ppg-border rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-4 sm:p-5 border-b border-ppg-border flex items-center justify-between bg-ppg-surface">
+                <span id="reader-cat-badge" class="px-2.5 py-1 rounded-lg bg-ppg-red text-white text-[10px] font-extrabold uppercase">GAMING NEWS</span>
+                <button onclick="closeModal('article-reader-modal')" class="w-8 h-8 rounded-lg bg-ppg-bg text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <h2 id="reader-title" class="font-gaming text-2xl sm:text-3xl font-extrabold text-white leading-tight">Article Title</h2>
+                <div id="reader-meta" class="text-xs text-slate-400">By PPG Editorial Desk • 5 Min Read</div>
+                <img id="reader-image" src="" alt="Article Cover" class="w-full h-52 object-cover rounded-xl border border-ppg-border">
+                <div id="reader-body-1" class="text-sm text-slate-200 leading-relaxed space-y-3"></div>
+
+                <!-- In-Article AdSense Placeholder -->
+                <div class="adsense-slot border border-dashed border-ppg-border rounded-xl p-3 text-center my-3">
+                    <span class="text-[9px] uppercase tracking-widest text-slate-500 block">In-Article Advertisement</span>
+                    <p class="text-xs text-slate-400 py-2">High-RPM Google AdSense In-Article Unit Placed Inside Editorial Guides</p>
+                </div>
+
+                <div id="reader-body-2" class="text-sm text-slate-200 leading-relaxed space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Legal / AdSense Policy Pages Modal -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-ppg-card border border-ppg-border rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-4 sm:p-5 border-b border-ppg-border flex items-center justify-between bg-ppg-surface">
+                <h3 id="legal-modal-title" class="font-gaming text-2xl font-extrabold text-white uppercase">Privacy Policy</h3>
+                <button onclick="closeModal('legal-modal')" class="w-8 h-8 rounded-lg bg-ppg-bg text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="legal-modal-content" class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        const state = {
+            activeTab: 'home',
+            activeRole: 'player', // player | team | guild | admin
+            rankingCat: 'players',
+            tourneyFilter: 'all',
+            commSubTab: 'feed',
+            feedCatFilter: 'all',
+            storeFilter: 'all',
+            isSubscribed: false,
+            streamPlaying: false,
+            dailyClaimed: false,
+            sharesToday: 0,
+            maxSharesPerDay: 3,
+            ppgPoints: 650,
+            tempMediaUrl: '',
+            tempMediaIsVideo: false,
+
+            tournaments: [
+                {
+                    id: 1,
+                    title: 'PPG Winter Showdown S4',
+                    type: 'Paid',
+                    entry: '₹199 / Squad',
+                    prize: '₹25,000',
+                    slots: 46,
+                    maxSlots: 48,
+                    time: 'Tonight, 8:00 PM IST',
+                    registered: false,
+                    standings: [
+                        { rank: 1, team: 'PPG X-Force', matches: 4, finish: 36, place: 36, total: 72 },
+                        { rank: 2, team: 'Team Soulburn', matches: 4, finish: 29, place: 31, total: 60 },
+                        { rank: 3, team: 'Garuda Esports', matches: 4, finish: 25, place: 28, total: 53 },
+                        { rank: 4, team: 'Bengal Tigers', matches: 4, finish: 21, place: 22, total: 43 }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'PPG Daily Free Scrims #92',
+                    type: 'Free',
+                    entry: 'FREE',
+                    prize: '₹1,500 + YT Live',
+                    slots: 42,
+                    maxSlots: 48,
+                    time: 'Tomorrow, 4:00 PM IST',
+                    registered: false,
+                    standings: [
+                        { rank: 1, team: 'Nightmare 4', matches: 3, finish: 28, place: 29, total: 57 },
+                        { rank: 2, team: 'Siliguri Strikers', matches: 3, finish: 22, place: 24, total: 46 },
+                        { rank: 3, team: 'Vanguard Crew', matches: 3, finish: 18, place: 20, total: 38 }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: 'PPG Community Guild Cup',
+                    type: 'Community',
+                    entry: 'FREE (Guilds)',
+                    prize: '₹5,000 + Guild Badge',
+                    slots: 29,
+                    maxSlots: 32,
+                    time: 'Sunday, 6:30 PM IST',
+                    registered: false,
+                    standings: [
+                        { rank: 1, team: 'PPG Dynasty Guild', matches: 3, finish: 32, place: 30, total: 62 },
+                        { rank: 2, team: 'Immortal Legion', matches: 3, finish: 24, place: 25, total: 49 }
+                    ]
+                }
+            ],
+
+            rankings: {
+                players: [
+                    {
+                        id: 101,
+                        rank: 1,
+                        name: 'PPG_Shadow',
+                        bio: 'Primary Rusher • 4.92 K/D • 3x MVP Champion',
+                        avatar: 'https://placehold.co/150x150/ff1e42/ffffff?text=SHDW',
+                        cover: 'https://placehold.co/800x260/1c0f15/ff1e42?text=RANK+%231+PLAYER+%7C+PPG+SHADOW',
+                        rating: '2,840 RP',
+                        stats: [{ l: 'K/D Ratio', v: '4.92' }, { l: 'Headshot', v: '64%' }, { l: 'MVPs', v: '19' }]
+                    },
+                    {
+                        id: 102,
+                        rank: 2,
+                        name: 'PPG_Viper',
+                        bio: 'AWM Sniper & Zone Caller • 72% Headshot Rate',
+                        avatar: 'https://placehold.co/150x150/00e5ff/07070b?text=VIPR',
+                        cover: 'https://placehold.co/800x260/0c1a24/00e5ff?text=RANK+%232+SNIPER+%7C+PPG+VIPER',
+                        rating: '2,690 RP',
+                        stats: [{ l: 'K/D Ratio', v: '4.45' }, { l: 'Headshot', v: '72%' }, { l: 'MVPs', v: '15' }]
+                    }
+                ],
+                teams: [
+                    {
+                        id: 201,
+                        rank: 1,
+                        name: 'PPG X-Force',
+                        bio: 'Official Tier-1 Roster • 64 Tournament Booyahs',
+                        avatar: 'https://placehold.co/150x150/ff1e42/ffffff?text=X-FRC',
+                        cover: 'https://placehold.co/800x260/210e14/ff1e42?text=RANK+%231+PRO+TEAM+%7C+PPG+X-FORCE',
+                        rating: '4,520 TP',
+                        stats: [{ l: 'Wins', v: '64' }, { l: 'Avg Pts', v: '14.5' }, { l: 'Roster', v: '4/4' }]
+                    },
+                    {
+                        id: 202,
+                        rank: 2,
+                        name: 'Garuda Esports',
+                        bio: 'Aggressive Drop-Clash Specialists • Winter Cup Finalists',
+                        avatar: 'https://placehold.co/150x150/ffb800/07070b?text=GRDA',
+                        cover: 'https://placehold.co/800x260/211b0f/ffb800?text=RANK+%232+TEAM+%7C+GARUDA+ESPORTS',
+                        rating: '4,180 TP',
+                        stats: [{ l: 'Wins', v: '42' }, { l: 'Avg Pts', v: '12.1' }, { l: 'Roster', v: '4/4' }]
+                    }
+                ],
+                guilds: [
+                    {
+                        id: 301,
+                        rank: 1,
+                        name: 'PPG Dynasty Guild',
+                        bio: 'Guild ID: 300948112 • Level 7 Max Glory • Daily Custom Rooms',
+                        avatar: 'https://placehold.co/150x150/8b5cf6/ffffff?text=DYNS',
+                        cover: 'https://placehold.co/800x260/171126/8b5cf6?text=RANK+%231+GUILD+%7C+PPG+DYNASTY',
+                        rating: '4.2M Glory',
+                        stats: [{ l: 'Members', v: '48/50' }, { l: 'Level', v: 'Lvl 7' }, { l: 'Trials', v: 'OPEN' }]
+                    },
+                    {
+                        id: 302,
+                        rank: 2,
+                        name: 'Bengal Tigers Clan',
+                        bio: 'Guild ID: 301847221 • East India Top Competitive Clan',
+                        avatar: 'https://placehold.co/150x150/10b981/ffffff?text=BGLT',
+                        cover: 'https://placehold.co/800x260/0e211b/10b981?text=RANK+%232+CLAN+%7C+BENGAL+TIGERS',
+                        rating: '3.4M Glory',
+                        stats: [{ l: 'Members', v: '45/50' }, { l: 'Level', v: 'Lvl 6' }, { l: 'Trials', v: 'OPEN' }]
+                    }
+                ]
+            },
+
+            posts: [
+                {
+                    id: 1,
+                    author: 'PPG X-Force',
+                    role: 'Team',
+                    category: 'Team Recruitment',
+                    tag: 'Primary Rusher & Granader',
+                    caption: 'PPG X-Force is recruiting 1 Primary Rusher for upcoming ₹25K Paid Tournaments & YT Live Showdowns. Must have 4.0+ K/D and evening availability.',
+                    media: 'https://placehold.co/800x450/1c1016/ff1e42?text=PPG+X-FORCE+RECRUITMENT+POSTER',
+                    isVideo: false,
+                    status: 'approved',
+                    time: '1 hour ago',
+                    likes: 48,
+                    interacted: false
+                },
+                {
+                    id: 2,
+                    author: 'PPG_Shadow',
+                    role: 'Player',
+                    category: 'Short Video',
+                    tag: '1v4 Final Circle Clutch (0:24)',
+                    caption: 'Watch this 1v4 end-zone clutch from last night PPG Scrims! Double sniper + instant gloo wall cancel.',
+                    media: 'https://placehold.co/800x450/0f1924/00e5ff?text=SHORT+VIDEO+%7C+1v4+FINAL+ZONE+CLUTCH',
+                    isVideo: true,
+                    status: 'approved',
+                    time: '2 hours ago',
+                    likes: 92,
+                    interacted: false
+                },
+                {
+                    id: 3,
+                    author: 'PPG Dynasty Guild',
+                    role: 'Guild',
+                    category: 'Guild Recruitment',
+                    tag: 'Level 60+ Active Clan Trials',
+                    caption: 'Official PPG Dynasty Guild doors are open! 2 slots remaining. Weekly custom room tournaments & diamond giveaways for active members.',
+                    media: 'https://placehold.co/800x450/171126/8b5cf6?text=PPG+DYNASTY+GUILD+TRIALS+LIVE',
+                    isVideo: false,
+                    status: 'approved',
+                    time: '4 hours ago',
+                    likes: 64,
+                    interacted: false
+                },
+                {
+                    id: 4,
+                    author: 'Aarav_Sniper',
+                    role: 'Player',
+                    category: 'Player Joining (LFT/LFG)',
+                    tag: 'Looking for Tier-1 Paid Squad',
+                    caption: 'Experienced AWM Sniper & Secondary Support (K/D 4.3, UID: 194827410) looking for an active tournament squad or Level 6+ Guild.',
+                    media: 'https://placehold.co/800x450/141824/10b981?text=PLAYER+STATS+%7C+LOOKING+FOR+TEAM',
+                    isVideo: false,
+                    status: 'approved',
+                    time: '5 hours ago',
+                    likes: 29,
+                    interacted: false
+                },
+                {
+                    id: 5,
+                    author: 'Garuda Esports',
+                    role: 'Team',
+                    category: 'Team Recruitment',
+                    tag: 'Experienced Zone IGL Needed',
+                    caption: 'Looking for a calm Zone IGL for 48-player competitive lobbies. Trials tonight at 9 PM IST!',
+                    media: 'https://placehold.co/800x450/211b0f/ffb800?text=GARUDA+ESPORTS+IGL+TRIALS',
+                    isVideo: false,
+                    status: 'pending',
+                    time: '12 mins ago',
+                    likes: 0,
+                    interacted: false
+                },
+                {
+                    id: 6,
+                    author: 'Rohan_Gaming',
+                    role: 'Player',
+                    category: 'Gameplay Screenshot',
+                    tag: '19 Kills Solo vs Squad Booyah',
+                    caption: 'New personal record in ranked lobby! Ready for PPG Solo Kill-Race tournament.',
+                    media: 'https://placehold.co/800x450/1c1016/ff1e42?text=19+KILLS+BOOYAH+SCREENSHOT',
+                    isVideo: false,
+                    status: 'pending',
+                    time: '4 mins ago',
+                    likes: 0,
+                    interacted: false
+                }
+            ],
+
+            articles: [
+                {
+                    id: 1,
+                    category: 'PRO SKILL GUIDE',
+                    title: 'Complete Sensitivity & Drag Headshot Settings Guide for Competitive Players (2026)',
+                    readTime: '6 Min Read',
+                    image: 'https://placehold.co/800x400/1c1016/ff1e42?text=AIM+%26+HEADSHOT+SENSITIVITY+GUIDE',
+                    excerpt: 'Learn how top PPG ranked players configure General, Red Dot, and 2x/4x scope sensitivity along with J-curve drag mechanics.',
+                    p1: 'Consistent headshot accuracy in close-range SMG and shotgun fights depends on muscle memory and properly calibrated sensitivity settings. Most competitive rushers keep General sensitivity between 96 and 100 so 180-degree camera turns happen effortlessly without lifting the thumb twice.',
+                    p2: 'For Red Dot and 2x scopes, setting sensitivity between 88 and 94 prevents crosshair overshoot during mid-range AR sprays. Practice the J-drag motion in Training Grounds for 15 minutes before every tournament lobby to lock in your crosshair placement at upper-chest height.'
+                },
+                {
+                    id: 2,
+                    category: 'TOURNAMENT STRATEGY',
+                    title: 'Early Zone Rotation vs Edge-Play: How Pro IGLs Win 12-Point Booyah Lobbies',
+                    readTime: '5 Min Read',
+                    image: 'https://placehold.co/800x400/0f1924/00e5ff?text=IGL+ZONE+ROTATION+MASTERCLASS',
+                    excerpt: 'Discover why securing central hard-cover before Zone 3 increases top-3 placement consistency in 48-player custom rooms.',
+                    p1: 'In official PPG Points scoring, a #1 Booyah awards 12 placement points—equivalent to 12 eliminations. Teams that fight early off-drop often lose key utility and enter Zone 3 under-manned.',
+                    p2: 'Winning squads designate one scout to track vehicle spawns and center-zone compounds immediately after the first circle shrinks. Holding high-ground hard cover lets your sniper farm third-party finish points while preserving full squad strength for the final circle.'
+                },
+                {
+                    id: 3,
+                    category: 'ESPORTS NEWS',
+                    title: 'PPG ESPORTS Announces Season 4 Roadmap with Monthly Community & Guild Cups',
+                    readTime: '4 Min Read',
+                    image: 'https://placehold.co/800x400/211b0f/ffb800?text=PPG+ESPORTS+SEASON+4+ROADMAP',
+                    excerpt: 'New anti-emulator verification, automated points tables, and expanded PPG Points Store rewards arrive on ppgesports.in.',
+                    p1: 'PPG ESPORTS continues to build an accessible path from grassroots custom rooms to live YouTube-broadcasted finals. Season 4 introduces dedicated Guild Clash Cups alongside daily Free Scrims and weekend Paid Showdowns.',
+                    p2: 'Players can now earn PPG Points across daily logins, verified referrals, post shares, and tournament finishes, redeeming them directly for entry fee discounts, profile frames, and in-game currency vouchers.'
+                },
+                {
+                    id: 4,
+                    category: 'MOVEMENT & COVER',
+                    title: 'Instant 360° Gloo Wall & Sprint Cancel Drill for Close-Quarters Survival',
+                    readTime: '5 Min Read',
+                    image: 'https://placehold.co/800x400/171126/8b5cf6?text=360+GLOO+WALL+%26+MOVEMENT+DRILL',
+                    excerpt: 'Step-by-step finger placement and left-fire button setup to block crossfire within 0.3 seconds of firing.',
+                    p1: 'Leaving yourself exposed after firing a single-shot shotgun or sniper rifle is the #1 cause of trade knockdowns in competitive lobbies. Enabling the Left Fire Button specifically for defensive wall placement separates aiming from cover deployment.',
+                    p2: 'Immediately after firing, tap crouch, swipe down to plant the wall at your feet, and hit sprint sideways to break enemy aim-assist lock.'
+                }
+            ],
+
+            storeItems: [
+                { id: 1, name: '₹50 Paid Tourney Discount', category: 'Tournament Discount', cost: 250, icon: 'fa-ticket', color: 'text-ppg-red', desc: 'Use on any PPG Paid Cup entry fee.' },
+                { id: 2, name: 'Neon Crimson Avatar Frame', category: 'Profile Customization', cost: 300, icon: 'fa-ring', color: 'text-ppg-cyan', desc: 'Exclusive glowing frame on Rankings.' },
+                { id: 3, name: '110 Diamonds / 60 UC Pack', category: 'In-Game Currency', cost: 900, icon: 'fa-gem', color: 'text-ppg-gold', desc: 'Direct UID top-up voucher code.' },
+                { id: 4, name: '20% Off Gaming Finger Sleeves', category: 'Partner Gear', cost: 200, icon: 'fa-gamepad', color: 'text-emerald-400', desc: 'Partner store discount coupon.' },
+                { id: 5, name: 'Free Paid-Lobby Wildcard Pass', category: 'Tournament Discount', cost: 500, icon: 'fa-crown', color: 'text-ppg-gold', desc: '100% Free entry into ₹199 Paid Cup.' },
+                { id: 6, name: 'PPG Champion Profile Badge', category: 'Profile Customization', cost: 400, icon: 'fa-award', color: 'text-ppg-red', desc: 'Verified Champion badge next to IGN.' },
+                { id: 7, name: '310 Diamonds / 180 UC Pack', category: 'In-Game Currency', cost: 2200, icon: 'fa-gem', color: 'text-ppg-cyan', desc: 'High-value in-game currency reward.' },
+                { id: 8, name: '₹300 Gaming Headset Voucher', category: 'Partner Gear', cost: 450, icon: 'fa-headphones', color: 'text-purple-400', desc: 'Flat ₹300 off on pro gaming audio.' }
+            ],
+
+            pointsHistory: [
+                { title: 'Tournament Participation: PPG Winter Showdown', amount: '+40 PTS', positive: true, time: 'Yesterday' },
+                { title: 'Friend Referral Bonus (User: Vikram_FF)', amount: '+100 PTS', positive: true, time: '2 days ago' },
+                { title: 'Daily Login Streak Reward', amount: '+25 PTS', positive: true, time: '3 days ago' },
+                { title: 'Redeemed: ₹50 Paid Tourney Discount', amount: '-250 PTS', positive: false, time: '4 days ago' }
+            ],
+
+            redeemedInventory: [
+                { name: '₹50 Paid Tourney Discount', code: 'PPG-DISC-8841', date: '4 days ago' }
+            ],
+
+            liveChat: [
+                { user: 'PPG_Moderator', msg: 'Welcome to PPG ESPORTS Live on ppgesports.in! 🔥', mod: true },
+                { user: 'Rohan_FF', msg: 'PPG X-Force dominating the points table!', mod: false },
+                { user: 'SniperQueen', msg: 'Admin please approve my LFT post in Community Hub 🙌', mod: false }
+            ]
+        };
+
+        // --- TAB & NAVIGATION ---
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('nav-active', 'text-ppg-red');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('nav-active', 'text-ppg-red');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('text-ppg-red', 'bg-ppg-red/10');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('text-ppg-red', 'bg-ppg-red/10');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function changeActiveRole(role) {
+            state.activeRole = role;
+            const roleMap = {
+                player: { avatar: 'https://placehold.co/64x64/ff1e42/ffffff?text=PL', label: 'Role: Player (PPG_Shadow)' },
+                team: { avatar: 'https://placehold.co/64x64/ff1e42/ffffff?text=TM', label: 'Role: Team (PPG X-Force)' },
+                guild: { avatar: 'https://placehold.co/64x64/8b5cf6/ffffff?text=GL', label: 'Role: Guild (PPG Dynasty)' },
+                admin: { avatar: 'https://placehold.co/64x64/ffb800/07070b?text=AD', label: 'Role: Admin (PPG Official)' }
+            };
+
+            document.getElementById('current-role-avatar').src = roleMap[role].avatar;
+            document.getElementById('creator-role-pill').textContent = roleMap[role].label;
+
+            if (role === 'admin') {
+                switchTab('community');
+                switchCommunitySubTab('admin');
+                showToast('Admin Mode Active: Review pending community posts below.', 'info');
+            } else {
+                showToast(`Switched active role to ${role.toUpperCase()}`, 'info');
+            }
+        }
+
+        // --- HOME RENDERING ---
+        function toggleStreamPlay() {
+            state.streamPlaying = !state.streamPlaying;
+            const btn = document.getElementById('stream-play-btn');
+            const label = document.getElementById('stream-status-label');
+            if (state.streamPlaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                label.textContent = 'LIVE STREAM PLAYING • PPG ESPORTS YOUTUBE';
+                showToast('Connected to PPG ESPORTS YouTube Live!', 'success');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+                label.textContent = 'Stream Paused • Click to Resume';
+            }
+        }
+
+        function toggleYoutubeSub() {
+            state.isSubscribed = !state.isSubscribed;
+            const btn = document.getElementById('yt-sub-btn');
+            if (state.isSubscribed) {
+                btn.innerHTML = '<i class="fa-solid fa-bell"></i> Subscribed';
+                btn.classList.replace('bg-ppg-red', 'bg-slate-700');
+                showToast('Subscribed to @PPGESPORTS on YouTube!', 'success');
+            } else {
+                btn.innerHTML = '<i class="fa-brands fa-youtube"></i> Subscribe';
+                btn.classList.replace('bg-slate-700', 'bg-ppg-red');
+            }
+        }
+
+        function renderHomeWidgets() {
+            // Featured tournaments
+            document.getElementById('home-featured-tournaments').innerHTML = state.tournaments.map(t => `
+                <div class="bg-ppg-bg border border-ppg-border hover:border-ppg-red/50 rounded-xl p-3 flex items-center justify-between gap-2 transition">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ppg-red/15 text-ppg-red">${t.type}</span>
+                            <span class="text-xs font-bold text-white truncate">${t.title}</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400 block mt-0.5">Prize: <strong class="text-ppg-gold">${t.prize}</strong> • ${t.slots}/${t.maxSlots} Slots</span>
+                    </div>
+                    <button onclick="registerTournament(${t.id})" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold shrink-0 transition ${t.registered ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-ppg-red hover:bg-ppg-redGlow text-white'}">
+                        ${t.registered ? 'Joined' : 'Join'}
+                    </button>
+                </div>
+            `).join('');
+
+            // Top Rankings preview
+            document.getElementById('home-top-rankings').innerHTML = state.rankings.teams.map(team => `
+                <div class="bg-ppg-bg border border-ppg-border rounded-xl p-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-ppg-gold/15 text-ppg-gold font-gaming font-extrabold flex items-center justify-center text-sm">#${team.rank}</span>
+                        <img src="${team.avatar}" alt="${team.name}" class="w-10 h-10 rounded-xl object-cover border border-ppg-border">
+                        <div>
+                            <div class="text-xs font-bold text-white">${team.name}</div>
+                            <div class="text-[11px] text-slate-400">${team.bio}</div>
+                        </div>
+                    </div>
+                    <span class="font-gaming font-extrabold text-sm text-ppg-red shrink-0">${team.rating}</span>
+                </div>
+            `).join('');
+
+            // Latest Articles preview
+            document.getElementById('home-latest-articles').innerHTML = state.articles.slice(0, 2).map(art => `
+                <div onclick="openArticleReader(${art.id})" class="bg-ppg-bg border border-ppg-border hover:border-ppg-red/50 rounded-xl p-3 flex items-center gap-3 cursor-pointer transition">
+                    <img src="${art.image}" alt="${art.title}" class="w-16 h-14 rounded-lg object-cover shrink-0">
+                    <div>
+                        <span class="text-[10px] font-extrabold text-ppg-red uppercase">${art.category}</span>
+                        <h4 class="text-xs font-bold text-white line-clamp-2 leading-snug mt-0.5">${art.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            // Live Chat
+            const chatBox = document.getElementById('live-chat-box');
+            chatBox.innerHTML = state.liveChat.map(c => `
+                <div class="bg-ppg-bg/80 border border-ppg-border/60 rounded-lg px-2.5 py-1.5">
+                    <span class="font-bold ${c.mod ? 'text-ppg-gold' : 'text-ppg-cyan'} mr-1">${c.user}:</span>
+                    <span class="text-slate-200">${c.msg}</span>
+                </div>
+            `).join('');
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function postLiveChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('live-chat-input');
+            if (!input.value.trim()) return;
+            state.liveChat.push({ user: 'PPG_Shadow', msg: input.value.trim(), mod: state.activeRole === 'admin' });
+            input.value = '';
+            renderHomeWidgets();
+        }
+
+        // --- TOURNAMENT & POINTS TABLE ---
+        function filterTournaments(type) {
+            state.tourneyFilter = type;
+            document.querySelectorAll('.tourney-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.classList.add('bg-ppg-red', 'text-white');
+                    btn.classList.remove('bg-ppg-bg', 'text-slate-300', 'border', 'border-ppg-border');
+                } else {
+                    btn.classList.remove('bg-ppg-red', 'text-white');
+                    btn.classList.add('bg-ppg-bg', 'text-slate-300', 'border', 'border-ppg-border');
+                }
+            });
+            renderTournaments();
+        }
+
+        function renderTournaments() {
+            const list = state.tourneyFilter === 'all'
+                ? state.tournaments
+                : state.tournaments.filter(t => t.type === state.tourneyFilter);
+
+            document.getElementById('tournaments-grid').innerHTML = list.map(t => {
+                const pct = Math.round((t.slots / t.maxSlots) * 100);
+                return `
+                <div class="bg-ppg-card border border-ppg-border hover:border-ppg-red/50 rounded-2xl p-5 flex flex-col justify-between space-y-4 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-ppg-red/15 border border-ppg-red/30 text-ppg-red text-[11px] font-extrabold uppercase">${t.type}</span>
+                            <span class="text-[11px] text-slate-400"><i class="fa-brands fa-youtube text-ppg-red mr-1"></i>YT Live</span>
+                        </div>
+                        <h3 class="font-gaming text-2xl font-extrabold text-white">${t.title}</h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="bg-ppg-bg border border-ppg-border rounded-xl p-2.5">
+                                <span class="text-[10px] text-slate-400 uppercase block">Entry Fee</span>
+                                <span class="text-xs font-extrabold text-white">${t.entry}</span>
+                            </div>
+                            <div class="bg-ppg-bg border border-ppg-border rounded-xl p-2.5">
+                                <span class="text-[10px] text-slate-400 uppercase block">Prize Pool</span>
+                                <span class="text-xs font-extrabold text-ppg-gold">${t.prize}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400">${t.time}</span>
+                                <span class="font-bold text-white">${t.slots}/${t.maxSlots} Slots</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-ppg-bg overflow-hidden">
+                                <div class="h-full bg-ppg-red rounded-full" style="width:${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-ppg-border">
+                        <button onclick="viewTournamentStandings(${t.id})" class="py-2.5 rounded-xl bg-ppg-bg hover:bg-white/5 border border-ppg-border text-xs font-bold text-slate-200 transition">
+                            Points Table
+                        </button>
+                        <button onclick="registerTournament(${t.id})" class="py-2.5 rounded-xl text-xs font-extrabold transition ${t.registered ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-ppg-red hover:bg-ppg-redGlow text-white'}">
+                            ${t.registered ? 'Registered ✓' : 'Register (+40 PTS)'}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            viewTournamentStandings(state.tournaments[0].id, false);
+        }
+
+        function registerTournament(id) {
+            const t = state.tournaments.find(item => item.id === id);
+            if (!t || t.registered) return;
+            t.registered = true;
+            if (t.slots < t.maxSlots) t.slots += 1;
+            t.standings.push({ rank: t.standings.length + 1, team: 'PPG_Shadow Squad', matches: 0, finish: 0, place: 0, total: 0 });
+
+            awardPoints(40, `Tournament Registration: ${t.title}`);
+            renderTournaments();
+            renderHomeWidgets();
+        }
+
+        function viewTournamentStandings(id, notify = true) {
+            const t = state.tournaments.find(item => item.id === id);
+            if (!t) return;
+            document.getElementById('active-points-table-title').textContent = `${t.title} — Live Points Table`;
+            document.getElementById('tournament-points-tbody').innerHTML = t.standings.map(row => `
+                <tr class="hover:bg-white/5 transition">
+                    <td class="py-3 px-4 font-extrabold ${row.rank === 1 ? 'text-ppg-gold' : 'text-slate-300'}">#${row.rank}</td>
+                    <td class="py-3 px-4 font-bold text-white">${row.team}</td>
+                    <td class="py-3 px-4 text-center text-slate-300">${row.matches}</td>
+                    <td class="py-3 px-4 text-center text-slate-300">${row.finish}</td>
+                    <td class="py-3 px-4 text-center text-slate-300">${row.place}</td>
+                    <td class="py-3 px-4 text-right font-gaming font-extrabold text-base text-ppg-red">${row.total}</td>
+                </tr>
+            `).join('');
+            if (notify) showToast(`Loaded points table for ${t.title}`, 'info');
+        }
+
+        // --- RANKINGS & PHOTO ME PHOTO PROFILES ---
+        function switchRankingCategory(cat) {
+            state.rankingCat = cat;
+            ['players', 'teams', 'guilds'].forEach(c => {
+                const btn = document.getElementById(`rank-btn-${c}`);
+                if (c === cat) {
+                    btn.classList.add('bg-ppg-red', 'text-white');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-ppg-red', 'text-white');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+            renderRankings();
+        }
+
+        function renderRankings() {
+            const list = state.rankings[state.rankingCat];
+            document.getElementById('rankings-grid').innerHTML = list.map(item => `
+                <div class="bg-ppg-card border border-ppg-border rounded-2xl overflow-hidden flex flex-col">
+                    <!-- Cover Banner + Overlaid Avatar ("Photo me Photo") -->
+                    <div class="relative h-40 bg-ppg-bg">
+                        <img src="${item.cover}" alt="${item.name} Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ppg-card via-black/30 to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-ppg-gold text-black font-gaming font-extrabold text-sm shadow-lg">
+                            RANK #${item.rank} • ${item.rating}
+                        </span>
+                        <button onclick="openProfileEditor('${state.rankingCat}', ${item.id})" class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 hover:bg-ppg-red text-white text-xs font-bold backdrop-blur-md border border-white/15 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-camera"></i> Photo me Photo
+                        </button>
+                    </div>
+
+                    <div class="px-5 pb-5 -mt-12 relative z-10 space-y-4">
+                        <div class="flex items-end gap-3.5">
+                            <img src="${item.avatar}" alt="${item.name}" class="w-20 h-20 rounded-2xl object-cover border-4 border-ppg-card shadow-xl bg-ppg-bg">
+                            <div class="pb-1">
+                                <h3 class="font-gaming text-2xl font-extrabold text-white flex items-center gap-1.5">
+                                    ${item.name} <i class="fa-solid fa-circle-check text-ppg-cyan text-sm"></i>
+                                </h3>
+                                <p class="text-xs text-slate-400">${item.bio}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            ${item.stats.map(s => `
+                                <div class="bg-ppg-bg border border-ppg-border rounded-xl p-2.5 text-center">
+                                    <div class="font-gaming text-xl font-extrabold text-white">${s.v}</div>
+                                    <div class="text-[10px] uppercase text-slate-400">${s.l}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProfileEditor(cat, id) {
+            const item = state.rankings[cat].find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('edit-prof-cat').value = cat;
+            document.getElementById('edit-prof-id').value = id;
+            document.getElementById('prof-modal-title').textContent = `Customize ${item.name}`;
+            document.getElementById('preview-cover-img').src = item.cover;
+            document.getElementById('preview-avatar-img').src = item.avatar;
+            document.getElementById('preview-prof-name').textContent = item.name;
+            document.getElementById('edit-prof-bio').value = item.bio;
+            document.getElementById('profile-editor-modal').classList.remove('hidden');
+        }
+
+        function handleDualImageUpload(e, target) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                if (target === 'avatar') document.getElementById('preview-avatar-img').src = ev.target.result;
+                else document.getElementById('preview-cover-img').src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfileMedia(e) {
+            e.preventDefault();
+            const cat = document.getElementById('edit-prof-cat').value;
+            const id = parseInt(document.getElementById('edit-prof-id').value);
+            const item = state.rankings[cat].find(i => i.id === id);
+            if (item) {
+                item.avatar = document.getElementById('preview-avatar-img').src;
+                item.cover = document.getElementById('preview-cover-img').src;
+                item.bio = document.getElementById('edit-prof-bio').value;
+            }
+            closeModal('profile-editor-modal');
+            renderRankings();
+            renderHomeWidgets();
+            showToast('Updated Photo me Photo profile successfully!', 'success');
+        }
+
+        // --- COMMUNITY HUB (FEED, EDITORIAL ARTICLES, ADMIN APPROVAL) ---
+        function switchCommunitySubTab(sub) {
+            state.commSubTab = sub;
+            ['feed', 'editorial', 'admin'].forEach(s => {
+                document.getElementById(`comm-view-${s}`).classList.toggle('hidden', s !== sub);
+                const btn = document.getElementById(`comm-sub-${s}`);
+                if (s === sub) {
+                    btn.classList.add('bg-ppg-red', 'text-white');
+                    btn.classList.remove('bg-ppg-bg', 'text-slate-300', 'text-ppg-gold');
+                } else {
+                    btn.classList.remove('bg-ppg-red', 'text-white');
+                    btn.classList.add('bg-ppg-bg', s === 'admin' ? 'text-ppg-gold' : 'text-slate-300');
+                }
+            });
+        }
+
+        function previewNewPostMedia(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const isVid = file.type.startsWith('video/');
+            const reader = new FileReader();
+            reader.onload = ev => {
+                setPostMediaPreset(isVid ? 'https://placehold.co/800x450/0f1924/00e5ff?text=UPLOADED+SHORT+VIDEO+CLIP' : ev.target.result, isVid);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setPostMediaPreset(url, isVideo) {
+            state.tempMediaUrl = url;
+            state.tempMediaIsVideo = isVideo;
+            document.getElementById('new-post-preview-img').src = url;
+            document.getElementById('new-post-video-badge').classList.toggle('hidden', !isVideo);
+            document.getElementById('new-post-preview-wrap').classList.remove('hidden');
+        }
+
+        function clearNewPostMedia() {
+            state.tempMediaUrl = '';
+            state.tempMediaIsVideo = false;
+            document.getElementById('new-post-file').value = '';
+            document.getElementById('new-post-preview-wrap').classList.add('hidden');
+        }
+
+        function handleCreateCommunityPost(e) {
+            e.preventDefault();
+            const cat = document.getElementById('new-post-category').value;
+            const tag = document.getElementById('new-post-tag').value.trim();
+            const caption = document.getElementById('new-post-caption').value.trim();
+
+            const roleAuthors = {
+                player: { name: 'PPG_Shadow', role: 'Player' },
+                team: { name: 'PPG X-Force', role: 'Team' },
+                guild: { name: 'PPG Dynasty Guild', role: 'Guild' },
+                admin: { name: 'PPG Official', role: 'Admin' }
+            };
+            const author = roleAuthors[state.activeRole];
+
+            state.posts.unshift({
+                id: Date.now(),
+                author: author.name,
+                role: author.role,
+                category: cat,
+                tag: tag,
+                caption: caption,
+                media: state.tempMediaUrl || 'https://placehold.co/800x450/1c1016/ff1e42?text=PPG+COMMUNITY+SUBMISSION',
+                isVideo: state.tempMediaIsVideo,
+                status: 'pending',
+                time: 'Just now',
+                likes: 0,
+                interacted: false
+            });
+
+            document.getElementById('new-post-tag').value = '';
+            document.getElementById('new-post-caption').value = '';
+            clearNewPostMedia();
+            updatePendingBadges();
+            renderAdminApprovalQueue();
+            showToast('Submitted! Post is in Admin Approval Queue.', 'info');
+        }
+
+        function filterCommunityPosts(filter) {
+            state.feedCatFilter = filter;
+            renderCommunityFeed();
+        }
+
+        function renderCommunityFeed() {
+            const approved = state.posts.filter(p => {
+                if (p.status !== 'approved') return false;
+                if (state.feedCatFilter === 'all') return true;
+                if (state.feedCatFilter === 'Recruitment') return p.category.includes('Recruitment');
+                if (state.feedCatFilter === 'Media') return p.category === 'Gameplay Screenshot' || p.category === 'Short Video';
+                return p.category === state.feedCatFilter;
+            });
+
+            document.getElementById('community-feed-container').innerHTML = approved.map(post => {
+                const roleColors = {
+                    Player: 'bg-ppg-cyan/15 text-ppg-cyan border-ppg-cyan/30',
+                    Team: 'bg-ppg-red/15 text-ppg-red border-ppg-red/30',
+                    Guild: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+                    Admin: 'bg-ppg-gold/15 text-ppg-gold border-ppg-gold/30'
+                };
+                const actionLabel = post.category.includes('Recruitment')
+                    ? (post.interacted ? 'Applied ✓' : 'Apply to Join')
+                    : (post.interacted ? 'Connected ✓' : 'Connect / GG');
+
+                return `
+                <article class="bg-ppg-card border border-ppg-border rounded-2xl overflow-hidden">
+                    <div class="p-4 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <img src="https://placehold.co/80x80/ff1e42/ffffff?text=${post.author.substring(0,2).toUpperCase()}" alt="${post.author}" class="w-10 h-10 rounded-xl object-cover border border-ppg-red/40">
+                            <div>
+                                <div class="text-sm font-bold text-white flex items-center gap-2">
+                                    ${post.author}
+                                    <span class="px-2 py-0.5 rounded border text-[10px] font-extrabold uppercase ${roleColors[post.role] || roleColors.Player}">${post.role}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400">${post.category} • ${post.time}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-3 space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-ppg-bg border border-ppg-border text-[11px] font-bold text-ppg-gold">
+                            <i class="fa-solid fa-tag mr-1"></i>${post.tag}
+                        </span>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${post.caption}</p>
+                    </div>
+
+                    <div class="relative bg-black">
+                        <img src="${post.media}" alt="Post Media" class="w-full max-h-80 object-cover">
+                        ${post.isVideo ? `
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/35">
+                                <button onclick="showToast('Playing Short Video Highlight...', 'info')" class="w-14 h-14 rounded-full bg-ppg-red text-white flex items-center justify-center text-xl shadow-xl">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-3.5 bg-ppg-surface flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-4">
+                            <button onclick="likeCommunityPost(${post.id})" class="text-xs font-bold text-slate-300 hover:text-ppg-red flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-heart text-ppg-red"></i> ${post.likes}
+                            </button>
+                            <button onclick="shareCommunityPost(${post.id})" class="text-xs font-bold text-ppg-gold hover:underline flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-share-nodes"></i> Share (+15 PTS)
+                            </button>
+                        </div>
+
+                        <button onclick="interactCommunityPost(${post.id})" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition ${post.interacted ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-ppg-red hover:bg-ppg-redGlow text-white'}">
+                            ${actionLabel}
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function likeCommunityPost(id) {
+            const p = state.posts.find(item => item.id === id);
+            if (p) {
+                p.likes += 1;
+                renderCommunityFeed();
+            }
+        }
+
+        function interactCommunityPost(id) {
+            const p = state.posts.find(item => item.id === id);
+            if (p && !p.interacted) {
+                p.interacted = true;
+                renderCommunityFeed();
+                showToast(`Request sent to ${p.author}!`, 'success');
+            }
+        }
+
+        function shareCommunityPost(id) {
+            const p = state.posts.find(item => item.id === id);
+            if (!p) return;
+            copyText(`https://ppgesports.in/post/${p.id}`, 'Post share link copied!');
+            if (state.sharesToday < state.maxSharesPerDay) {
+                state.sharesToday += 1;
+                document.getElementById('daily-share-counter').textContent = `${state.sharesToday}/${state.maxSharesPerDay}`;
+                awardPoints(15, `Shared Post by ${p.author}`);
+            } else {
+                showToast('Daily share points limit (3/3) reached. Link copied!', 'info');
+            }
+        }
+
+        // Editorial Articles
+        function renderEditorialArticles() {
+            document.getElementById('editorial-articles-grid').innerHTML = state.articles.map(art => `
+                <article class="bg-ppg-card border border-ppg-border hover:border-ppg-red/50 rounded-2xl overflow-hidden flex flex-col justify-between transition">
+                    <div>
+                        <div class="relative h-48">
+                            <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-ppg-red text-white text-[10px] font-extrabold uppercase">${art.category}</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${art.readTime} • PPG Editorial</span>
+                            <h3 class="font-gaming text-2xl font-extrabold text-white leading-snug">${art.title}</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">${art.excerpt}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openArticleReader(${art.id})" class="px-4 py-2 rounded-xl bg-ppg-bg hover:bg-ppg-red text-white border border-ppg-border hover:border-ppg-red text-xs font-bold transition">
+                            Read Full Guide →
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openArticleReader(id) {
+            const art = state.articles.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('reader-cat-badge').textContent = art.category;
+            document.getElementById('reader-title').textContent = art.title;
+            document.getElementById('reader-meta').textContent = `By PPG ESPORTS Editorial Desk • ${art.readTime} • ppgesports.in`;
+            document.getElementById('reader-image').src = art.image;
+            document.getElementById('reader-body-1').textContent = art.p1;
+            document.getElementById('reader-body-2').textContent = art.p2;
+            document.getElementById('article-reader-modal').classList.remove('hidden');
+        }
+
+        // Admin Approval Queue
+        function updatePendingBadges() {
+            const pendingCount = state.posts.filter(p => p.status === 'pending').length;
+            const liveCount = state.posts.filter(p => p.status === 'approved').length;
+
+            document.getElementById('comm-admin-count').textContent = pendingCount;
+            document.getElementById('admin-queue-pending').textContent = pendingCount;
+            document.getElementById('admin-queue-approved').textContent = liveCount;
+
+            ['nav-pending-badge', 'mobile-pending-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                el.textContent = pendingCount;
+                el.classList.toggle('hidden', pendingCount === 0);
+            });
+        }
+
+        function renderAdminApprovalQueue() {
+            const pending = state.posts.filter(p => p.status === 'pending');
+            const grid = document.getElementById('admin-approval-grid');
+
+            if (pending.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-ppg-card border border-ppg-border rounded-2xl p-10 text-center space-y-2">
+                        <i class="fa-solid fa-circle-check text-4xl text-emerald-400"></i>
+                        <h4 class="font-gaming text-2xl font-extrabold text-white">Moderation Queue Clear!</h4>
+                        <p class="text-xs text-slate-400">All submitted Player, Team, and Guild posts have been reviewed.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = pending.map(post => `
+                <div class="bg-ppg-card border border-ppg-gold/40 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="p-4 bg-ppg-surface border-b border-ppg-border flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase text-ppg-gold">Pending Verification</span>
+                                <h4 class="text-sm font-bold text-white">${post.author} <span class="text-xs font-normal text-slate-400">(${post.role})</span></h4>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-ppg-bg border border-ppg-border text-[11px] font-bold text-slate-200">${post.category}</span>
+                        </div>
+                        <img src="${post.media}" alt="Pending Media" class="w-full h-44 object-cover">
+                        <div class="p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-ppg-red">Tag: ${post.tag}</div>
+                            <p class="text-xs text-slate-200 leading-relaxed">${post.caption}</p>
+                            <span class="text-[10px] text-slate-500 block">Submitted ${post.time}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-ppg-surface border-t border-ppg-border grid grid-cols-2 gap-3">
+                        <button onclick="decidePostApproval(${post.id}, 'rejected')" class="py-2.5 rounded-xl bg-ppg-red/15 hover:bg-ppg-red text-ppg-red hover:text-white border border-ppg-red/40 text-xs font-extrabold transition">
+                            Reject
+                        </button>
+                        <button onclick="decidePostApproval(${post.id}, 'approved')" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-extrabold transition">
+                            Approve & Publish
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function decidePostApproval(id, decision) {
+            const p = state.posts.find(item => item.id === id);
+            if (!p) return;
+            p.status = decision;
+            updatePendingBadges();
+            renderAdminApprovalQueue();
+            renderCommunityFeed();
+            showToast(decision === 'approved' ? `Approved! ${p.author}'s post is now live.` : 'Post rejected.', decision === 'approved' ? 'success' : 'info');
+        }
+
+        // --- PPG POINTS & REDEEM STORE ---
+        function updateWalletUI() {
+            document.getElementById('header-points-balance').textContent = `${state.ppgPoints} PTS`;
+            document.getElementById('wallet-points-display').innerHTML = `${state.ppgPoints} <span class="text-xl text-ppg-gold">PTS</span>`;
+
+            document.getElementById('points-history-list').innerHTML = state.pointsHistory.map(h => `
+                <div class="bg-ppg-bg border border-ppg-border rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="font-bold text-white block">${h.title}</span>
+                        <span class="text-[10px] text-slate-400">${h.time}</span>
+                    </div>
+                    <span class="font-gaming font-extrabold text-sm ${h.positive ? 'text-emerald-400' : 'text-ppg-red'}">${h.amount}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('redeemed-inventory-list').innerHTML = state.redeemedInventory.map(inv => `
+                <div class="bg-ppg-bg border border-ppg-gold/30 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                        <span class="font-bold text-white block">${inv.name}</span>
+                        <span class="text-[10px] text-ppg-gold font-mono">Code: ${inv.code}</span>
+                    </div>
+                    <button onclick="copyText('${inv.code}', 'Voucher code copied!')" class="px-2.5 py-1 rounded-lg bg-ppg-card border border-ppg-border text-[11px] font-bold text-slate-200 hover:text-white">
+                        Copy
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function awardPoints(amount, reason) {
+            state.ppgPoints += amount;
+            state.pointsHistory.unshift({
+                title: reason,
+                amount: `+${amount} PTS`,
+                positive: true,
+                time: 'Just now'
+            });
+            updateWalletUI();
+            showToast(`+${amount} PPG Points earned! (${reason})`, 'success');
+        }
+
+        function claimDailyLogin() {
+            if (state.dailyClaimed) return;
+            state.dailyClaimed = true;
+            const btn = document.getElementById('daily-checkin-btn');
+            btn.textContent = 'Claimed Today ✓';
+            btn.classList.replace('bg-ppg-gold', 'bg-slate-700');
+            btn.classList.replace('text-black', 'text-slate-300');
+            awardPoints(25, 'Daily Login Streak Bonus');
+        }
+
+        function simulateReferralBonus() {
+            awardPoints(100, 'Friend Joined via PPG Referral Link');
+        }
+
+        function filterStore(cat) {
+            state.storeFilter = cat;
+            document.querySelectorAll('.store-filter-btn').forEach(btn => {
+                if (btn.textContent.includes(cat === 'all' ? 'All' : cat.split(' ')[0])) {
+                    btn.classList.add('bg-ppg-red', 'text-white');
+                    btn.classList.remove('bg-ppg-bg', 'text-slate-300', 'border', 'border-ppg-border');
+                } else {
+                    btn.classList.remove('bg-ppg-red', 'text-white');
+                    btn.classList.add('bg-ppg-bg', 'text-slate-300', 'border', 'border-ppg-border');
+                }
+            });
+            renderRedeemStore();
+        }
+
+        function renderRedeemStore() {
+            const list = state.storeFilter === 'all'
+                ? state.storeItems
+                : state.storeItems.filter(i => i.category === state.storeFilter);
+
+            document.getElementById('redeem-store-grid').innerHTML = list.map(item => `
+                <div class="bg-ppg-card border border-ppg-border hover:border-ppg-gold/50 rounded-2xl p-4 flex flex-col justify-between space-y-4 transition">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase text-slate-400">${item.category}</span>
+                            <div class="w-9 h-9 rounded-xl bg-ppg-bg border border-ppg-border ${item.color} flex items-center justify-center text-base">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-gaming text-xl font-extrabold text-white leading-tight">${item.name}</h4>
+                        <p class="text-xs text-slate-400">${item.desc}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-ppg-border flex items-center justify-between gap-2">
+                        <span class="font-gaming font-extrabold text-base text-ppg-gold">${item.cost} PTS</span>
+                        <button onclick="redeemStoreReward(${item.id})" class="px-3.5 py-2 rounded-xl bg-ppg-red hover:bg-ppg-redGlow text-white text-xs font-extrabold transition">
+                            Redeem
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function redeemStoreReward(id) {
+            const item = state.storeItems.find(i => i.id === id);
+            if (!item) return;
+
+            if (state.ppgPoints < item.cost) {
+                showToast(`Not enough PPG Points! You need ${item.cost - state.ppgPoints} more PTS.`, 'info');
+                return;
+            }
+
+            state.ppgPoints -= item.cost;
+            const code = `PPG-${Math.floor(1000 + Math.random() * 9000)}`;
+            state.pointsHistory.unshift({
+                title: `Redeemed: ${item.name}`,
+                amount: `-${item.cost} PTS`,
+                positive: false,
+                time: 'Just now'
+            });
+            state.redeemedInventory.unshift({
+                name: item.name,
+                code: code,
+                date: 'Just now'
+            });
+
+            updateWalletUI();
+            showToast(`Redeemed "${item.name}"! Code: ${code}`, 'success');
+        }
+
+        // --- LEGAL MODALS (ADSENSE COMPLIANCE) ---
+        function openLegalModal(type) {
+            const docs = {
+                about: {
+                    title: 'About PPG ESPORTS (ppgesports.in)',
+                    body: `<p><strong>PPG ESPORTS</strong> is an Indian grassroots esports tournament platform, live broadcast hub, and competitive gaming community hosted at <strong>ppgesports.in</strong>.</p><p>We organize daily skill-based Free Scrims, Paid Cups, and Community Guild Tournaments streamed live on our official YouTube channel (@PPGESPORTS), while empowering players, teams, and guilds with verified profiles and pro gameplay guides.</p>`
+                },
+                contact: {
+                    title: 'Contact PPG ESPORTS',
+                    body: `<p>For tournament support, sponsorship inquiries, or content moderation assistance, reach out to our official team:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Official Email:</strong> support@ppgesports.in</li><li><strong>YouTube Channel:</strong> @PPGESPORTS</li><li><strong>Instagram:</strong> @ppgesports.official</li><li><strong>Discord Server:</strong> discord.gg/ppgesports</li></ul>`
+                },
+                privacy: {
+                    title: 'Privacy Policy',
+                    body: `<p>At <strong>ppgesports.in</strong>, we respect user privacy. We collect basic profile information (IGN, Team/Guild details, and email) solely to manage tournament slots, rankings, and PPG Points rewards.</p><p><strong>Google AdSense & Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings.</p>`
+                },
+                terms: {
+                    title: 'Terms & Conditions',
+                    body: `<p>All competitions hosted on <strong>ppgesports.in</strong> are 100% skill-based esports tournaments. Use of third-party hacks, emulators in mobile-only lobbies, or abusive behavior results in permanent disqualification.</p><p>Community posts submitted by Players, Teams, and Guilds undergo Admin Moderation before publication. PPG Points are non-transferable loyalty rewards redeemable exclusively inside the PPG Points Store.</p>`
+                },
+                disclaimer: {
+                    title: 'Disclaimer',
+                    body: `<p><strong>ppgesports.in</strong> is an independent esports community platform and is not officially affiliated with or endorsed by any game publisher. All game titles, logos, and trademarks belong to their respective owners. We strictly prohibit gambling or betting of any kind.</p>`
+                }
+            };
+
+            document.getElementById('legal-modal-title').textContent = docs[type].title;
+            document.getElementById('legal-modal-content').innerHTML = docs[type].body;
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+
+        // --- UTILITIES ---
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function copyText(text, msg) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(msg, 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const border = type === 'success' ? 'border-emerald-500/60' : 'border-ppg-red/60';
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-ppg-red';
+
+            toast.className = `pointer-events-auto bg-ppg-card/95 backdrop-blur-md border ${border} text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold transition duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- INITIALIZE APPLICATION ---
+        window.onload = function() {
+            renderHomeWidgets();
+            renderTournaments();
+            renderRankings();
+            renderCommunityFeed();
+            renderEditorialArticles();
+            updatePendingBadges();
+            renderAdminApprovalQueue();
+            updateWalletUI();
+            renderRedeemStore();
+        };
+    </script>
+</body>
+</html>
